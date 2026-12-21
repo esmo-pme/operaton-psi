@@ -1,7 +1,8 @@
 # Changes on branch 2.2.2-orange
 
-Folder: `C:\GIT\operaton-for-psi-erp\engine-fork`. Base: upstream tag `v2.2.2` (commit `76a6873d`). The branch is pushed only to the
-owner's fork (`origin`, esmo-pme/operaton-psi), never to `main`. "Upstream" is the official Operaton project, "downstream" is this copy.
+Base: upstream tag `v2.2.2` (commit `76a6873d`). The branch is pushed only to the owner's fork (`origin`,
+`operaton-psi` on GitHub), never to `main`. "Upstream" is the official Operaton project, "downstream" is this copy.
+Review notes and build records named below (`FINDINGS.md`, `BUILD-INFO-*.md`) are kept in private repositories.
 
 Each entry: what changed, why, upstream issue (if any), the test that proves it, and when the change can be dropped.
 
@@ -57,7 +58,7 @@ Each entry: what changed, why, upstream issue (if any), the test that proves it,
   the machine's setting (e.g. `mvnw.cmd` stays CRLF).
 - **Verified:** after re-checkout the folders are LF in the working tree and `git status` is clean apart from the new
   file; the WildFly distribution build passes the webapps frontend (see the build entry in
-  `..\deployment-and-validation\Review\FINDINGS.md` / `Artifacts\BUILD-INFO-*.md` on the share `<file share>\Operaton-Orange`).
+  `..\deployment-and-validation\Review\FINDINGS.md` / `Artifacts\BUILD-INFO-*.md`).
 - **Drop when:** never needed on Linux/macOS; keep it as long as downstream is built on Windows.
 
 ### Version `2.2.2-orange.N` (2026-11-20, now `2.2.2-orange.3`)

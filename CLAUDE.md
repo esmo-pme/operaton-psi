@@ -8,13 +8,14 @@ branch; upstream's `TESTING.md` and `CONTRIBUTING.md` are still accurate referen
 
 ## This checkout
 
-- The topic folders (`Review`, `Deployment`, `Identity`) are local git repos in the sibling folder
-  `..\deployment-and-validation\` (no remote). The local WildFly archive is in
-  `..\deployment-and-validation\Artifacts\`; shared copies stay on
-  `<file share>\Operaton-Orange\Artifacts`.
+- The topic folders (`Review`, `Deployment`, `Identity`) are separate, private git repositories in the sibling
+  folder `..\deployment-and-validation\`; they are not part of this repository. The local WildFly archive is in
+  `..\deployment-and-validation\Artifacts\`.
+- **Nothing company-specific goes into this repository** (no server or share names, no user paths, no company
+  data): it is meant to be shared with others. Such content belongs in the private repositories.
 - This folder is a normal clone of the owner's fork on the branch **`2.2.2-orange`**, created from the upstream
   release tag **`v2.2.2`** (commit `76a6873d`), not from upstream `main`. The `origin` remote is the fork
-  (`https://github.com/esmo-pme/operaton-psi.git`), the only allowed push target: branch `2.2.2-orange` only (set as
+  (`operaton-psi` on GitHub), the only allowed push target: branch `2.2.2-orange` only (set as
   `remote.origin.push`), never `main` (a `pre-push` hook in `.git\hooks` blocks it; never bypass it). The official
   upstream is not configured here. Push only when the owner asks.
 - Project version is **`2.2.2-orange.3`** (all POMs and `package.json` files). Change it only with
@@ -59,7 +60,8 @@ Run from the repository root with `JAVA_HOME` set to JDK 25 (`./mvnw` in Git Bas
   `xmllint`. On this machine plain `bash` is the WSL launcher (no distribution installed); `xmllint` comes from MSYS2
   (`C:\msys64\ucrt64\bin`, package `mingw-w64-ucrt-x86_64-libxml2`). For WildFly builds put Git Bash and MSYS2 first
   in `PATH` for that PowerShell session only:
-  `$env:PATH = 'C:\Users\<user>\AppData\Local\Programs\Git\bin;C:\msys64\ucrt64\bin;' + $env:PATH`.
+  `$env:PATH = "$env:LOCALAPPDATA\Programs\Git\bin;C:\msys64\ucrt64\bin;" + $env:PATH`
+  (Git for Windows installed for the current user; adjust the path for a machine-wide installation).
   (Fallback without them: `'-Dexec.skip=true'` and check the module `resource-root` paths by hand.)
 - The WildFly archive is `distro/wildfly/distro/target/operaton-bpm-wildfly-<version>.tar.gz`; the handoff to
   deployment is described in `..\deployment-and-validation\Review\PLAN.md`. Check line endings of archive files
